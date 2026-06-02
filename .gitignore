@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.env
+.venv/
+venv/
+data/*.json
+data/*.db
+!data/.gitkeep
+*.log
+.DS_Store
+.cache/
+/model_cache/
+assets/
+.cursor/
+terminals/

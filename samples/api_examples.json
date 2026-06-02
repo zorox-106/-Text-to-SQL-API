@@ -1,0 +1,65 @@
+{
+  "retrieve": {
+    "request": {
+      "question": "What is the building address of the history department?",
+      "db_id": "dw",
+      "top_k": 5
+    },
+    "response_example": {
+      "retrieved_tables": ["FCLT_BUILDING_ADDRESS", "BUILDINGS", "MASTER_DEPT_HIERARCHY"],
+      "scores": [0.82, 0.71, 0.65],
+      "confidence": 0.73,
+      "details": {
+        "FCLT_BUILDING_ADDRESS": {
+          "relevance_score": 0.82,
+          "reason": "Column overlap: BUILDING_STREET_ADDRESS, CITY"
+        }
+      }
+    }
+  },
+  "generate_sql": {
+    "request": {
+      "question": "List distinct FCLT_BUILDING_KEY values from FCLT_BUILDING_ADDRESS",
+      "use_retrieved_context": true,
+      "db_id": "dw",
+      "execute": false
+    },
+    "response_example": {
+      "sql": "SELECT DISTINCT FCLT_BUILDING_KEY FROM FCLT_BUILDING_ADDRESS;",
+      "retrieved_tables": ["FCLT_BUILDING_ADDRESS"],
+      "is_valid_syntax": true,
+      "parsing_errors": null,
+      "confidence": 0.55,
+      "prompt_used": "You are an expert text-to-SQL assistant..."
+    }
+  },
+  "benchmark": {
+    "request": {
+      "sample_size": 25,
+      "db_id": "dw"
+    },
+    "response_example": {
+      "total_queries": 25,
+      "metrics": {
+        "retrieval_recall_at_5": 0.72,
+        "retrieval_recall_at_10": 0.85,
+        "sql_exact_match_accuracy": 0.08,
+        "sql_execution_match_accuracy": 0.04,
+        "parsing_success_rate": 0.96,
+        "average_latency_ms": 1200
+      },
+      "subtask_breakdown": {
+        "multi_table_retrieval": 0.68,
+        "column_mapping": 0.52,
+        "join_detection": 0.6,
+        "domain_knowledge": 0.55
+      },
+      "error_analysis": {
+        "retrieval_failures": 12,
+        "parsing_failures": 1,
+        "execution_failures": 8,
+        "logic_errors": 20
+      }
+    }
+  }
+}
